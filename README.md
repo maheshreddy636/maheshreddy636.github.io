@@ -2,7 +2,9 @@
 
 [Open the portfolio](https://maheshreddy636.github.io/) · [Résumé](https://maheshreddy636.github.io/Mahesh-Reddy-CV.pdf) · [Project notes](https://maheshreddy636.github.io/Mahesh-Reddy-Portfolio.pdf)
 
-Static HTML, CSS and JavaScript. The opening illustration shows the trapped water calculated for four height arrays. Select the caption to change the heights. The diagram in the dialog is a two-dimensional view of the same cross-section.
+Static HTML, CSS and JavaScript. The sculpture is a 3D render of 99 metal plates, one for each review cutoff in SMS Triage Lab. The home page reads the error counts from the same evaluation as the lab. Select a cutoff and open the lab to see where the classifiers disagree.
+
+The water example shows four cross-sections. Change the wall heights to run the two-pointer algorithm on a new input.
 
 ## Project sources
 
@@ -16,4 +18,4 @@ Static HTML, CSS and JavaScript. The opening illustration shows the trapped wate
 
 From the root of this repository run `python -m http.server 8080 --bind 127.0.0.1`, then open [localhost](http://127.0.0.1:8080/). No build step or external API keys are required.
 
-Typefaces are Fraunces, DM Sans and DM Mono. Their license files are in the fonts folder.
+Typefaces are Manrope, DM Sans and DM Mono. Their license files are in the fonts folder.

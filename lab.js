@@ -7,17 +7,42 @@ const profiles = [
   [5,4,3,2,1,0,1,2,3,4,5]
 ];
 let sample = profiles[0];
-let current = 0;
-function step(direction) {
-  current = (current + direction + profiles.length) % profiles.length;
-  sample = profiles[current];
-  const total = waterProfile(sample).total;
-  $('#section').src = 'figures/section-' + (current + 1) + '.svg';
-  $('#section').alt = 'Wall heights ' + sample.join(', ') + '. Water retained, ' + total + ' units.';
-  $('#fig').textContent = '0' + (current + 1) + ' / 04';
+const cutoff = $('#cutoff');
+function showResults(n) {
+  const [falseAlarms, missed] = errorsByCutoff[n-1];
+  const ceiling = Math.max(24, Math.ceil(Math.max(falseAlarms, missed)/10)*10);
+  cutoff.value = String(n);
+  cutoff.style.setProperty('--position', (n-1)/98*100+'%');
+  $('#chosen').value = n;
+  $('#falseBar').style.width = falseAlarms/ceiling*100+'%';
+  $('#missBar').style.width = missed/ceiling*100+'%';
+  $('#falseCount').textContent = falseAlarms;
+  $('#missCount').textContent = missed;
+  $('#default').setAttribute('aria-pressed', String(n===56));
+  $('#strictCut').setAttribute('aria-pressed', String(n===80));
+  $('#openLab').href = n===56 ? 'sms-lab/' : 'sms-lab/?cutoff='+n;
+  const total = falseAlarms+missed;
+  const messages = 150-missed;
+  $('#finding').textContent = n===56
+    ? '24 errors on 1,115 texts. Try 80 to trade five false alarms for five more missed messages.'
+    : n===80 ? 'Still 24 errors. Five fewer legitimate texts go to review, but five more spam messages get through.'
+      : total+' errors on 1,115 texts. The filter catches '+messages+' of 150 spam messages and flags '+falseAlarms+' legitimate texts.';
 }
-$('#next').onclick = () => step(1);
-$('#prev').onclick = () => step(-1);
+cutoff.addEventListener('input', () => showResults(Number(cutoff.value)));
+$('#default').onclick = () => showResults(56);
+$('#strictCut').onclick = () => showResults(80);
+showResults(Number(cutoff.value));
+
+function chooseProfile(index) {
+  sample = profiles[index];
+  const total = waterProfile(sample).total;
+  $('#section').src = 'figures/section-' + (index+1) + '.svg';
+  $('#section').alt = 'Heights '+sample.join(', ')+'. Water retained, '+total+' units.';
+  $('#fig').textContent = 'Trapped water, '+total+' units';
+  $$('[data-case]').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+}
+$$('[data-case]').forEach((button,i)=>button.onclick=()=>chooseProfile(i));
+
 function waterProfile(h){
  const water=Array(h.length).fill(0);
  let l=0,r=h.length-1,L=0,R=0,total=0;
@@ -95,3 +120,16 @@ if($('#copyMail'))$('#copyMail').onclick=async()=>{
  try{await navigator.clipboard.writeText(e);$('#copied').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('.email a'));window.getSelection().removeAllRanges();window.getSelection().addRange(r);$('#copied').textContent='Selected for copying'}
  setTimeout(()=>$('#copied').textContent='',2500);
 };
+
+const sculpture = $('.sculpt');
+if (matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+  sculpture.addEventListener('pointermove', ({clientX,clientY}) => {
+    const area = sculpture.getBoundingClientRect();
+    sculpture.style.setProperty('--litx',100*(clientX-area.left)/area.width+'%');
+    sculpture.style.setProperty('--lity',100*(clientY-area.top)/area.height+'%');
+  });
+  sculpture.addEventListener('pointerleave', () => {
+    sculpture.style.removeProperty('--litx');
+    sculpture.style.removeProperty('--lity');
+  });
+}
