@@ -8,6 +8,9 @@ The water example shows four cross-sections. Change the wall heights to run the 
 
 ## Project sources
 
+- [Signal Postmortem](https://github.com/maheshreddy636/signal-postmortem) includes the CLI, browser tool, data attribution and [reproducible seven-file study](https://github.com/maheshreddy636/signal-postmortem/tree/main/research). The [demo](https://maheshreddy636.github.io/signal/) uses three short excerpts. See the [NAB discussion](https://github.com/numenta/NAB/issues/376#issuecomment-7671837313) for a standalone Python reproduction.
+- [Repeat queries](https://github.com/maheshreddy636/java-basic-programs#repeat-queries) solves a range counting problem inspired by the audit.
+
 - [SMS Triage Lab](https://github.com/maheshreddy636/CYBER_SECURITY_MINIPROJECTS/tree/main/sms-lab) includes the training code, paired predictions by class, dataset attribution and tests. Sample texts are scored in the browser.
 - [Rental search](https://github.com/maheshreddy636/real-estate-rag-search) includes the complete search tool and query evaluation. The portfolio shows selected recorded queries.
 - [Java algorithms](https://github.com/maheshreddy636/java-basic-programs) contains the reference checks for the rainwater example.

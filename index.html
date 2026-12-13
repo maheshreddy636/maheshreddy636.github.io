@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mahesh Reddy · Software engineering and cybersecurity</title>
-<meta name="description" content="Chittimutti Uma Maheshwar Reddy, computer science student at Karunya. Try a spam classifier, inspect a search result or test a Java algorithm.">
+<meta name="description" content="Chittimutti Uma Maheshwar Reddy, computer science student at Karunya. Explore a sensor log, compare spam filters and check the algorithms behind them.">
 <meta name="theme-color" content="#0c0c0e">
 <meta property="og:title" content="Mahesh Reddy · Engineering portfolio">
 <meta property="og:description" content="Working examples in cybersecurity, search, machine learning and backend engineering.">
@@ -41,7 +41,7 @@
     <div class="bio">
       <div class="status"><span></span>Open to internships</div>
       <h1>Mahesh<br>Reddy<span>.</span></h1>
-      <p>I study computer science and cybersecurity at Karunya. I build search tools and spam filters that show which words shaped each result.</p>
+      <p>I study computer science and cybersecurity at Karunya. I build tools that show where data gets lost, from repeated timestamps in server logs to spam that slips through a filter.</p>
       <div class="actions"><a class="btn hot" href="#work">Explore projects</a>
         <a aria-label="GitHub" href="https://github.com/maheshreddy636"><svg class="icon"><use href="#github"/></svg><span>GitHub</span></a>
         <a aria-label="LinkedIn" href="https://www.linkedin.com/in/chittimutti-uma-maheshwar-reddy-8040313a1/"><svg class="icon"><use href="#linkedin"/></svg><span>LinkedIn</span></a>
@@ -52,6 +52,22 @@
 </div>
 <section class="wrap" id="work">
   <div class="title"><h2>Selected work</h2><a href="Mahesh-Reddy-Portfolio.pdf" class="textlink"><svg class="icon"><use href="#file"/></svg>Case studies <span>PDF</span></a></div>
+  <article class="lead signal" id="signal">
+    <div class="describe">
+      <p class="eyebrow">Data quality &amp; developer tools</p>
+      <h3>Signal Postmortem</h3>
+      <p>What happens if a server logs twelve different readings at exactly the same time?</p>
+      <p>Across seven public logs with 69,561 readings, keeping the last value per timestamp would discard 23 rows. Inspect the lines or try your own CSV in the browser.</p>
+      <div class="stack">JavaScript <i></i> Node.js <i></i> Python</div>
+      <div class="actions"><a href="signal/" class="btn light">Inspect the log</a><a href="https://github.com/maheshreddy636/signal-postmortem"><svg class="icon"><use href="#github"/></svg>Source</a></div>
+    </div>
+    <figure class="plot trace">
+      <div class="row"><span>EC2 server log</span><span>03:00:00</span></div>
+      <svg viewBox="0 0 400 174" role="img" aria-label="Twelve different values at 03:00. The last reading, 47.09, is the highest. The lowest is 42.368."><path d="M0 27H400M0 92H400M0 157H400" stroke="#333943" fill="none"/><line x1="13" x2="13" y1="157" y2="89.09" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="13" cy="89.09" r="6" fill="#98bfea"><title>Line 558 · 44.611999999999995</title></circle><line x1="47" x2="47" y1="157" y2="115.97" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="47" cy="115.97" r="6" fill="#98bfea"><title>Line 559 · 43.578</title></circle><line x1="81" x2="81" y1="157" y2="26.53" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="81" cy="26.53" r="6" fill="#98bfea"><title>Line 560 · 47.018</title></circle><line x1="115" x2="115" y1="157" y2="41.14" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="115" cy="41.14" r="6" fill="#98bfea"><title>Line 561 · 46.456</title></circle><line x1="149" x2="149" y1="157" y2="95.43" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="149" cy="95.43" r="6" fill="#98bfea"><title>Line 562 · 44.368</title></circle><line x1="183" x2="183" y1="157" y2="116.86" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="183" cy="116.86" r="6" fill="#98bfea"><title>Line 563 · 43.544</title></circle><line x1="217" x2="217" y1="157" y2="80.61" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="217" cy="80.61" r="6" fill="#98bfea"><title>Line 564 · 44.938</title></circle><line x1="251" x2="251" y1="157" y2="109.32" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="251" cy="109.32" r="6" fill="#98bfea"><title>Line 565 · 43.833999999999996</title></circle><line x1="285" x2="285" y1="157" y2="26.32" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="285" cy="26.32" r="6" fill="#98bfea"><title>Line 566 · 47.026</title></circle><line x1="319" x2="319" y1="157" y2="147.43" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="319" cy="147.43" r="6" fill="#98bfea"><title>Line 567 · 42.368</title></circle><line x1="353" x2="353" y1="157" y2="92.83" stroke="#98bfea" stroke-width="5" opacity=".62"/><circle cx="353" cy="92.83" r="6" fill="#98bfea"><title>Line 568 · 44.468</title></circle><line x1="387" x2="387" y1="157" y2="24.66" stroke="#ff9261" stroke-width="5" opacity=".62"/><circle cx="387" cy="24.66" r="6" fill="#ff9261"><title>Line 569 · 47.09</title></circle></svg>
+      <figcaption><strong>12 readings, one timestamp</strong><p>Keep the last value and only the highest reading survives.</p></figcaption>
+      <a href="https://github.com/numenta/NAB/issues/376#issuecomment-7671837313">Read my report on Numenta’s GitHub</a>
+    </figure>
+  </article>
   <article class="lead">
     <div class="describe">
       <p class="eyebrow">Machine learning &amp; security</p>
@@ -100,6 +116,10 @@
       </div>
     </article>
   </div>
+  <article class="compact"><div><span>Java · Fenwick tree</span><h3>Repeat queries</h3></div>
+    <p>How many timestamps repeat in a given range? A Java solution matches a direct count on 1,203,123 small test ranges.</p>
+    <div class="actions"><a class="btn" href="https://github.com/maheshreddy636/java-basic-programs#repeat-queries">Problem &amp; solution</a><a href="https://github.com/maheshreddy636/java-basic-programs/actions/runs/49106474061">Tests</a></div>
+  </article>
   <article class="compact"><div><span>Node.js</span><h3>HTTP caching</h3></div>
     <p>Follow a conditional request and see when a browser can reuse the file it already has.</p>
     <div class="actions"><button data-open="http">Trace a request</button><a href="https://github.com/maheshreddy636/Developing_Server-Side_Application_Using_Node.js" aria-label="HTTP source on GitHub"><svg class="icon"><use href="#github"/></svg></a></div>

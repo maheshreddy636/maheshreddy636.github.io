@@ -208,3 +208,11 @@ input[type=checkbox]{accent-color:var(--orange);width:18px;height:18px;vertical-
  .bio .actions .icon{width:21px;height:21px}
  .bio .actions{gap:10px}
 }
+
+.signal{margin-bottom:32px;background:linear-gradient(130deg,#18191c 32%,#1a2430)}
+.trace .row{justify-content:space-between;gap:8px;flex-wrap:wrap;font:.9rem var(--mono);color:#a9c8ed}
+.trace>svg{width:100%;margin:10px 0;display:block}
+.trace figcaption strong{font:700 clamp(1.23rem,2vw,1.65rem)/1.25 var(--display);letter-spacing:-.04em}
+.trace figcaption p{color:#bfc3cb;margin:6px 0 16px;font-size:1rem}
+.trace a{font-size:.93rem;border-bottom:1px solid #788496;padding-bottom:2px}
+@media(max-width:600px){.trace .row{font-size:.8rem}.signal{margin-bottom:23px}}
