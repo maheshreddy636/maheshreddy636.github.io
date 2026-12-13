@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahesh Reddy · Software &amp; security</title>
+<meta name="description" content="Chittimutti Uma Maheshwar Reddy, computer science student at Karunya. Working examples in software engineering, search and machine learning.">
+<meta name="theme-color" content="#faf9f5">
+<meta property="og:title" content="Mahesh Reddy · Software &amp; security">
+<meta property="og:description" content="Change a spam filter’s decision threshold, compare two ways to rank a search result or test a Java algorithm.">
+<meta property="og:image" content="https://maheshreddy636.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mahesh Reddy and an illustrated cross-section of the rainwater algorithm">
+<meta property="og:url" content="https://maheshreddy636.github.io/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://maheshreddy636.github.io/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/Fraunces_400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="lab.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#work">Skip to work</a>
+<header class="wrap">
+  <a class="brand" href="#top"><img src="mark.svg" width="35" height="35" alt="">Mahesh Reddy</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a class="resume" href="Mahesh-Reddy-CV.pdf">Résumé <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+<section class="wrap intro" aria-label="Introduction">
+  <div class="bio">
+    <p class="eyebrow">Computer science &nbsp; / &nbsp; Karunya ’28</p>
+    <h1>Mahesh<br><em>Reddy</em></h1>
+    <p class="introcopy">I study cybersecurity and build software. I’m interested in the decisions a program makes, especially when it gets one wrong.</p>
+    <p class="available">I’m looking for a software, security or ML internship.</p>
+    <div class="actions"><a class="primary" href="#work">View my work <span aria-hidden="true">↓</span></a>
+    <a class="under" href="https://github.com/maheshreddy636">GitHub ↗</a>
+    <a class="under" href="https://www.linkedin.com/in/chittimutti-uma-maheshwar-reddy-8040313a1/">LinkedIn ↗</a></div>
+  </div>
+  <figure>
+    <img src="figures/section-1.svg" id="section" width="630" height="474" fetchpriority="high" alt="A cross-section of twelve walls holding sixteen units of rainwater.">
+    <figcaption><div><span id="fig" aria-live="polite">01 / 04</span><button data-open="water" class="textbtn">Trapped rainwater <span aria-hidden="true">↗</span></button></div>
+      <div><button id="prev" aria-label="Previous diagram">←</button><button id="next" aria-label="Next diagram">→</button></div>
+    </figcaption>
+  </figure>
+</section>
+<section class="wrap" id="work">
+  <div class="sectionline"><h2>Selected work</h2><a class="under" href="Mahesh-Reddy-Portfolio.pdf">Case studies (PDF) ↗</a></div>
+  <article class="feature">
+    <div class="copy">
+      <div class="eyebrow">01 &nbsp; / &nbsp; Python, scikit-learn, JavaScript</div>
+      <h3><a href="sms-lab/">SMS Triage Lab</a></h3>
+      <p>A filter can look better simply by flagging fewer messages. On 1,115 test texts, raising the cutoff from 56 to 80 halved the false alarms. Five more spam messages slipped through.</p>
+      <p>In the lab you can score an example on your own device, see which words mattered and compare all 99 cutoffs.</p>
+      <div class="actions"><a class="under" href="sms-lab/">Open the lab →</a><a class="under" href="https://github.com/maheshreddy636/CYBER_SECURITY_MINIPROJECTS/tree/main/sms-lab">Code &amp; tests ↗</a></div>
+    </div>
+    <div class="compare">
+      <div class="flex"><span>Errors on the same test set</span><span class="unit">Messages</span></div>
+      <div class="legend"><span>False alarms</span><span>Missed spam</span></div>
+      <div id="bars">
+        <div><b>Cutoff 56</b><div><i style="--w:50%">10</i><i style="--w:70%">14</i></div></div>
+        <div><b>Cutoff 80</b><div><i style="--w:25%">5</i><i style="--w:95%">19</i></div></div>
+      </div>
+      <p class="note">Each cutoff gives 24 errors. At 80, five fewer legitimate texts go to review.</p>
+    </div>
+  </article>
+  <article class="feature">
+    <div class="copy">
+      <div class="eyebrow">02 &nbsp; / &nbsp; Python, BM25, JavaScript</div>
+      <h3>Rental search</h3>
+      <p>A search for “private garden” found a private terrace and two gardens. None of the listings promised a private garden.</p>
+      <p>Requiring every word fixed that query. It also hid a useful result for “desk by the window” because the listing said “beside”. I compared the rules on 16 queries.</p>
+      <div class="actions"><button data-open="rental" class="under">Compare searches →</button><a class="under" href="https://github.com/maheshreddy636/real-estate-rag-search">Source ↗</a></div>
+    </div>
+    <div class="compare extract">
+      <div class="flex"><span>Query</span><span class="unit">Match any word</span></div>
+      <div class="query">“private garden”</div>
+      <p>A <mark>private</mark> terrace faces the sea.</p>
+      <p>Pets are welcome in the fenced <mark>garden</mark>.</p>
+      <p>A covered balcony looks onto the shared <mark>garden</mark>.</p>
+      <p class="note">Three matches from six fictional listings.</p>
+    </div>
+  </article>
+  <div class="sectionline small"><h2>Short experiments</h2></div>
+  <article class="entry">
+    <span class="eyebrow">03 &nbsp; / &nbsp; Java</span><h3>Two pointers</h3>
+    <p>Three linear scans checked against reference solutions on 19,531 small arrays.</p>
+    <div><button class="under" data-open="water">Edit heights →</button><a href="https://github.com/maheshreddy636/java-basic-programs" aria-label="Java source on GitHub">Code ↗</a></div>
+  </article>
+  <article class="entry">
+    <span class="eyebrow">04 &nbsp; / &nbsp; Node.js</span><h3>HTTP caching</h3>
+    <p>What happens when a browser asks for a file it already has? Follow a request from its ETag to a 304 response.</p>
+    <div><button class="under" data-open="http">Trace a request →</button><a href="https://github.com/maheshreddy636/Developing_Server-Side_Application_Using_Node.js" aria-label="HTTP source on GitHub">Code ↗</a></div>
+  </article>
+  <article class="entry">
+    <span class="eyebrow">05 &nbsp; / &nbsp; Python</span><h3>Email filtering</h3>
+    <p>Naive Bayes got three of eight emails right. Always guessing the same label got four. Here’s where the model failed.</p>
+    <div><button class="under" data-open="phishing">Inspect errors →</button><a href="https://github.com/maheshreddy636/CYBER_SECURITY_MINIPROJECTS#email-classification" aria-label="Email classification source on GitHub">Code ↗</a></div>
+  </article>
+</section>
+<section class="wrap about" id="about">
+  <div><h2>About me</h2>
+    <p>My full name is Chittimutti Uma Maheshwar Reddy. I’m studying Computer Science and Engineering at Karunya Institute of Technology and Sciences, specializing in Cyber Security. I expect to graduate in 2028.</p>
+    <p>I’m based in India and speak English, Telugu and Tamil. I’m interested in internships on backend, security, IT and machine learning teams, including remote roles.</p>
+  </div>
+  <dl><div><dt>Programming</dt><dd>Python, Java, JavaScript, SQL, C, C++</dd></div>
+    <div><dt>Development</dt><dd>Node.js, Git, MySQL, unit testing</dd></div>
+    <div><dt>Networks</dt><dd>TCP/IP, HTTP, Wireshark, Cisco Packet Tracer</dd></div>
+    <div><dt>Search &amp; ML</dt><dd>BM25, TF-IDF, scikit-learn, logistic regression</dd></div>
+  </dl>
+</section>
+<section class="wrap" id="contact">
+  <h2>Get in touch</h2>
+  <div class="email"><a href="mailto:maheshreddychittimutti@gmail.com">maheshreddychittimutti@gmail.com</a>
+    <button class="under" id="copyMail">Copy email</button><span role="status" id="copied"></span>
+  </div>
+  <div class="actions"><a href="Mahesh-Reddy-CV.pdf" download>Download résumé ↓</a><a href="https://www.linkedin.com/in/chittimutti-uma-maheshwar-reddy-8040313a1/">LinkedIn ↗</a><a href="https://github.com/maheshreddy636">GitHub ↗</a></div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Mahesh Reddy</span><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="labTitle"><form method="dialog"><button aria-label="Close example">×</button></form><div id="demo"></div></dialog>
+</body></html>
