@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://signal-feedback-production.up.railway.app; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="feedback" content="https://signal-feedback-production.up.railway.app/api/feedback">
+<link rel="canonical" href="https://maheshreddy636.github.io/signal/">
 <title>Signal Postmortem · Mahesh Reddy</title>
 <meta name="description" content="Inspect conflicting timestamps before cleaning a sensor log. Trace the readings each rule would discard. Compare threshold counts and export a line-by-line decision log.">
 <meta property="og:type" content="website">
@@ -18,7 +20,7 @@
 <script type="module" src="app.mjs"></script>
 </head>
 <body>
-<header><a href="https://maheshreddy636.github.io/" class="name"><svg viewBox="0 0 38 26" width="38" height="26" aria-hidden="true"><path d="M0 14H8L12 4L18 23L24 3L29 14H38" stroke="currentColor" stroke-width="3" fill="none"/></svg> Mahesh Reddy</a><nav><a href="https://signal-postmortem.flowingaudio64.chatgpt.site/">Live pilot</a><a href="https://github.com/maheshreddy636/signal-postmortem">GitHub</a></nav></header>
+<header><a href="https://maheshreddy636.github.io/" class="name"><svg viewBox="0 0 38 26" width="38" height="26" aria-hidden="true"><path d="M0 14H8L12 4L18 23L24 3L29 14H38" stroke="currentColor" stroke-width="3" fill="none"/></svg> Mahesh Reddy</a><nav><a href="https://github.com/maheshreddy636/signal-postmortem/tree/main/research">Study</a><a href="https://github.com/maheshreddy636/signal-postmortem">GitHub</a></nav></header>
 <main>
 <div class="intro">
  <div><h1>Signal Postmortem<span>.</span></h1>
@@ -55,9 +57,9 @@
 <section id="feedback" hidden>
   <div class="overview"><div><h2 id="prompt" aria-live="polite"></h2>
   <div id="send" class="pair" hidden><button value="useful">Yes, useful</button><button value="unclear">Still unclear</button><button value="missing">I need another feature</button></div></div>
-  <a href="https://github.com/maheshreddy636/signal-postmortem/issues/new">Suggest a change on GitHub ↗</a></div>
+  <a href="https://github.com/maheshreddy636/signal-postmortem/issues/new" rel="noreferrer">Suggest a change on GitHub ↗</a></div>
   <p>Optional feedback sends your choice, sample or own-file category, and a random receipt. CSV contents stay here. A local flag prevents repeat prompts.</p>
-  <p id="counts">Loading response counts…</p>
+  <p id="counts" aria-live="polite"></p>
 </section>
 <section class="evidence"><div class="overview"><h2>Inspect the evidence</h2><div class="pair"><button id="ledger">Decision CSV ↓</button><button id="download">Export JSON ↓</button></div></div>
  <div class="columns">
